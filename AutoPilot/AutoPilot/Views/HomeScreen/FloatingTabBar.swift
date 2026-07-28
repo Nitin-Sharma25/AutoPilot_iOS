@@ -37,11 +37,20 @@ struct FloatingTabBar: View {
                 
                 Spacer()
                 
+                NavigationLink{
+                    DocumentsView()
+                } label:{
+                    TabItem(icon: "folder.fill", title: "Documents")
+                }
+                
+                Spacer()
+                
                 TabItem(icon: "gearshape.fill", title: "Settings")
             }
             .padding()
             .glassCard()
             .padding()
+           
         }
     }
 }
