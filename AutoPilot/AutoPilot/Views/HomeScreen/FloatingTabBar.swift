@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct FloatingTabBar: View {
+    @Binding var showMore: Bool
     var body: some View {
 
         NavigationStack {
@@ -44,8 +45,12 @@ struct FloatingTabBar: View {
                 }
                 
                 Spacer()
+                NavigationLink{
+                    MoreSheetView(showMore: $showMore)
+                } label : {
+                    TabItem(icon: "ellipsis.circle", title: "More")
+                }
                 
-                TabItem(icon: "gearshape.fill", title: "Settings")
             }
             .padding()
             .glassCard()
@@ -56,5 +61,5 @@ struct FloatingTabBar: View {
 }
 
 #Preview {
-    FloatingTabBar()
+    FloatingTabBar(showMore: .constant(false))
 }

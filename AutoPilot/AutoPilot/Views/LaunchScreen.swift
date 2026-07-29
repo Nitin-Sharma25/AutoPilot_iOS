@@ -11,7 +11,7 @@ struct LaunchScreenView: View {
 
     var body: some View {
 
-        Color.clear
+        Color.clear 
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
 

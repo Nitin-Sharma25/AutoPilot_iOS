@@ -22,12 +22,7 @@ struct ExpensesView: View {
                     
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
-                            Button {
-                                
-                            } label: {
-                                Image(systemName: "arrow.left")
-                                    .font(.title3)
-                            }
+                            
                             Spacer()
                             
                             Button {

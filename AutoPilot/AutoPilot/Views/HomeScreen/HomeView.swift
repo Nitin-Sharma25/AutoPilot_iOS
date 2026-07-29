@@ -10,6 +10,7 @@ import SwiftUI
 // MARK: - HOME VIEW
 
 struct HomeView: View {
+    @State private var showMore = false
 
     var body: some View {
 
@@ -41,7 +42,7 @@ struct HomeView: View {
 
             VStack {
                 Spacer()
-                FloatingTabBar()
+                FloatingTabBar(showMore: $showMore)
             }
         }
         .navigationBarHidden(true)
