@@ -13,34 +13,41 @@ struct QuickActionsView: View {
 
         
 
+        NavigationStack {
             VStack(alignment: .leading) {
-
+                
                 Text("Quick Actions")
                     .fontWeight(.semibold)
-
+                
                 HStack {
-
-                    ActionButton(
-                        icon: "list.clipboard",
-                        title: "Service\nHistory"
-                    )
-
+                    NavigationLink{
+                        ServiceHistoryView()
+                    } label: {
+                        ActionButton(
+                            icon: "list.clipboard",
+                            title: "Service\nHistory"
+                        )
+                    }
+                    
+                    
+                    
                     ActionButton(
                         icon: "doc.text",
                         title: "Documents"
                     )
-
+                    
                     ActionButton(
                         icon: "indianrupeesign.circle",
                         title: "Expenses"
                     )
-
+                    
                     ActionButton(
                         icon: "bell",
                         title: "Reminders"
                     )
                 }
             }.glassCard()
+        }
         }
     }
 

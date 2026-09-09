@@ -16,7 +16,7 @@ struct MoreRowView: View {
 
     var body: some View {
 
-        HStack(spacing: 15) {
+        HStack(spacing: 15) { 
 
             ZStack {
 

@@ -12,82 +12,164 @@ struct MoreSheetView: View {
 
     var body: some View {
 
-        VStack(spacing: 18) {
-
-            Capsule()
-                .fill(.gray.opacity(0.35))
-                .frame(width: 45, height: 5)
-
-            HStack {
-                Text("More")
-                    .font(.title2.bold())
-
-                Spacer()
-
-                Button {
-
-                    withAnimation(.spring()) {
-                        showMore = false
+        NavigationStack {
+            VStack(spacing: 18) {
+                
+                Capsule()
+                    .fill(.gray.opacity(0.35))
+                    .frame(width: 45, height: 5)
+                
+                HStack {
+                    Text("More")
+                        .font(.title2.bold())
+                    
+                    Spacer()
+                    
+                    Button {
+                        
+                        withAnimation(.spring()) {
+                            showMore = false
+                        }
+                        
+                    } label: {
+                        
+                        Image(systemName: "xmark")
+                            .font(.headline)
+                            .frame(width: 40, height: 40)
+                            .background(.white.opacity(0.18))
+                            .clipShape(Circle())
                     }
-
-                } label: {
-
-                    Image(systemName: "xmark")
-                        .font(.headline)
-                        .frame(width: 40, height: 40)
-                        .background(.white.opacity(0.18))
-                        .clipShape(Circle())
                 }
+                
+                ProfileCardView()
+                
+                NavigationLink{
+                    ProfileView()
+                } label: {
+                    MoreRowView(
+                        icon: "person",
+                        iconColor: .blue,
+                        title: "Profile",
+                        subtitle: "Manage your profile information"
+                    )
+                }
+                
+                NavigationLink{
+                    SettingsView()
+                } label: {
+                    MoreRowView(
+                        icon: "gearshape",
+                        iconColor: .blue,
+                        title: "Settings",
+                        subtitle: "App preferences and configurations"
+                    )
+                }
+                
+                NavigationLink{
+                    HelpSupportView()
+                } label: {
+                    MoreRowView(
+                        icon: "questionmark.circle",
+                        iconColor: .blue,
+                        title: "Help & Support",
+                        subtitle: "FAQs, guides and contact support"
+                    )
+                }
+                
+                NavigationLink{
+                    AboutAutoPilotView()
+                } label: {
+                    MoreRowView(
+                        icon: "info.circle",
+                        iconColor: .blue,
+                        title: "About AutoPilot",
+                        subtitle: "App version and information"
+                    )
+                }
+                
+                NavigationLink{
+                    LoginView()
+                } label: {
+                    MoreRowView(
+                        icon: "rectangle.portrait.and.arrow.right",
+                        iconColor: .red,
+                        title: "Logout",
+                        subtitle: "Signout from your account"
+                    )
+                }
+                
+                
+            }
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(.ultraThinMaterial)
+            .clipShape(
+                RoundedRectangle(
+                    cornerRadius: 34,
+                    
+                )
+            )
+        }
+    }
+}
+
+// MARK: - Header
+
+struct HeaderView: View {
+
+    let title: String
+    let dismiss: DismissAction
+
+    var body: some View {
+
+        HStack {
+
+            Button {
+                dismiss()
+            } label: {
+
+                Image(systemName: "chevron.left")
+                    .font(.headline)
+                    .frame(width: 44, height: 44)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Circle())
             }
 
-            ProfileCardView()
+            Spacer()
 
-            MoreRowView(
-                icon: "bell.fill",
-                iconColor: .blue,
-                title: "Reminders",
-                subtitle: "View and manage all reminders"
-            )
+            Text(title)
+                .font(.title2.bold())
 
-            MoreRowView(
-                icon: "person",
-                iconColor: .blue,
-                title: "Profile",
-                subtitle: "Manage your profile information"
-            )
+            Spacer()
 
-            MoreRowView(
-                icon: "gearshape",
-                iconColor: .blue,
-                title: "Settings",
-                subtitle: "App preferences and configurations"
-            )
+            Color.clear
+                .frame(width: 44, height: 44)
+        }
+    }
+}
 
-            MoreRowView(
-                icon: "questionmark.circle",
-                iconColor: .blue,
-                title: "Help & Support",
-                subtitle: "FAQs, guides and contact support"
-            )
 
-            MoreRowView(
-                icon: "info.circle",
-                iconColor: .blue,
-                title: "About AutoPilot",
-                subtitle: "App version and information"
-            )
+// MARK: - Input Field
 
-            LogoutCardView()
+struct InputField: View {
+
+    let title: String
+    let icon: String
+
+    @Binding var text: String
+
+    var body: some View {
+
+        HStack(spacing: 12) {
+
+            Image(systemName: icon)
+                .foregroundStyle(.blue)
+
+            TextField(title, text: $text)
         }
         .padding()
-        .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial)
-        .clipShape(
-            RoundedRectangle(
-                cornerRadius: 34,
-                
-            )
-        )
+        .background(.white.opacity(0.25))
+        .clipShape(RoundedRectangle(cornerRadius: 15))
     }
 }
 

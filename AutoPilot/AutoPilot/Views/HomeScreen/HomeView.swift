@@ -26,8 +26,6 @@ struct HomeView: View {
 
                     VehicleHeroCard()
 
-                    QuickActionsGrid()
-
                     HStack(spacing: 16) {
                         UpcomingServiceCard()
                         ExpenseSummaryCard()
