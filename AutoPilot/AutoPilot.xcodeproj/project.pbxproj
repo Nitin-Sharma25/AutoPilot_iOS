@@ -6,13 +6,34 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9485D70330CFBBFD006EE6A7 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 9485D70230CFBBFD006EE6A7 /* GoogleSignIn */; };
+		9485D70530CFBBFD006EE6A7 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 9485D70430CFBBFD006EE6A7 /* GoogleSignInSwift */; };
+		9485D70C30CFC718006EE6A7 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 9485D70B30CFC718006EE6A7 /* FirebaseFirestore */; };
+		94899ACC30832FC000F9EA1E /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 94899ACB30832FC000F9EA1E /* FirebaseAuth */; };
+		94899ACE30832FC000F9EA1E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 94899ACD30832FC000F9EA1E /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		9407F3E12FFB92CD008F76BA /* AutoPilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		9485D70930CFBEB5006EE6A7 /* Exceptions for "AutoPilot" folder in "AutoPilot" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9407F3E02FFB92CD008F76BA /* AutoPilot */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		9407F3E32FFB92CD008F76BA /* AutoPilot */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9485D70930CFBEB5006EE6A7 /* Exceptions for "AutoPilot" folder in "AutoPilot" target */,
+			);
 			path = AutoPilot;
 			sourceTree = "<group>";
 		};
@@ -23,6 +44,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				94899ACE30832FC000F9EA1E /* FirebaseCore in Frameworks */,
+				94899ACC30832FC000F9EA1E /* FirebaseAuth in Frameworks */,
+				9485D70330CFBBFD006EE6A7 /* GoogleSignIn in Frameworks */,
+				9485D70C30CFC718006EE6A7 /* FirebaseFirestore in Frameworks */,
+				9485D70530CFBBFD006EE6A7 /* GoogleSignInSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +59,7 @@
 			isa = PBXGroup;
 			children = (
 				9407F3E32FFB92CD008F76BA /* AutoPilot */,
+				9485D70A30CFC718006EE6A7 /* Frameworks */,
 				9407F3E22FFB92CD008F76BA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +70,13 @@
 				9407F3E12FFB92CD008F76BA /* AutoPilot.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9485D70A30CFC718006EE6A7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -65,6 +99,11 @@
 			);
 			name = AutoPilot;
 			packageProductDependencies = (
+				94899ACB30832FC000F9EA1E /* FirebaseAuth */,
+				94899ACD30832FC000F9EA1E /* FirebaseCore */,
+				9485D70230CFBBFD006EE6A7 /* GoogleSignIn */,
+				9485D70430CFBBFD006EE6A7 /* GoogleSignInSwift */,
+				9485D70B30CFC718006EE6A7 /* FirebaseFirestore */,
 			);
 			productName = AutoPilot;
 			productReference = 9407F3E12FFB92CD008F76BA /* AutoPilot.app */;
@@ -94,6 +133,10 @@
 			);
 			mainGroup = 9407F3D82FFB92CD008F76BA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				94899ACA30832FC000F9EA1E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				9485D70130CFBBFD006EE6A7 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9407F3E22FFB92CD008F76BA /* Products */;
 			projectDirPath = "";
@@ -256,6 +299,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"AutoPilot/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AutoPilot/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -284,6 +328,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"AutoPilot/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AutoPilot/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -324,6 +369,53 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9485D70130CFBBFD006EE6A7 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+		94899ACA30832FC000F9EA1E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9485D70230CFBBFD006EE6A7 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9485D70130CFBBFD006EE6A7 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		9485D70430CFBBFD006EE6A7 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9485D70130CFBBFD006EE6A7 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		9485D70B30CFC718006EE6A7 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94899ACA30832FC000F9EA1E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		94899ACB30832FC000F9EA1E /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94899ACA30832FC000F9EA1E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		94899ACD30832FC000F9EA1E /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94899ACA30832FC000F9EA1E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 9407F3D92FFB92CD008F76BA /* Project object */;
 }

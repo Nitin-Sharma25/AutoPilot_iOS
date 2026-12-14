@@ -4,14 +4,63 @@
 # Xcode
 build/
 DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
 *.xcuserstate
-xcuserdata/
-*.xcscmblueprint
-*.xccheckout
 
-# Firebase credentials
+# User-specific settings
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.build/
+Packages/
+.swiftpm/
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Firebase
 GoogleService-Info.plist
 
-# Environment secrets
-.env
-.env.*
+# Crashlytics
+crashlytics.properties
+
+# Archives
+*.xcarchive
+
+# Playground
+timeline.xctimeline
+playground.xcworkspace
+
+# Logs
+*.log
+
+# Temporary files
+*.swp
+*.tmp
+*.orig
+
+# Firebase configuration
+GoogleService-Info.plist
+
+# Local configuration
+/AutoPilot/AutoPilot/Info.plist
+
+# Unnecessary files
+gitignore.txt

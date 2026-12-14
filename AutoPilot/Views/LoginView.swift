@@ -1,169 +1,163 @@
-
+//
+//  LoginView.swift
+//  AutoPilot
+//
+//  Created by Nitin on 07/07/26.
+//
 import SwiftUI
 
 struct LoginView: View {
-
-    @State private var email = ""
+    
+    @State private var mobileNumber = ""
     @State private var password = ""
-    @State private var showSignup = false
-    @State private var navigateToHome = false
-    @State private var showMessage = false
-    @State private var message = ""
-
+    
     var body: some View {
-
-        NavigationStack {
-            ZStack {
-                
-                backgroundBubbles()
-                ScrollView {
-                    VStack(spacing: 30) {
-                        
-                        Spacer(minLength: 40)
-                        
-                        // MARK: Logo
-                        
-                        VStack(spacing: 12) {
-                            
-                            Image(systemName: "car.fill")
-                                .font(.system(size: 34))
-                                .foregroundStyle(.blue)
-                            
-                            Text("AutoPilot")
-                                .font(.system(size: 42, weight: .bold))
-                            
-                            Text("Smart Vehicle Care")
-                                .foregroundStyle(.secondary)
-                        }
-                        
-                        // MARK: Login Card
-                        
-                        VStack(alignment: .leading, spacing: 20) {
-                            
-                            VStack(alignment: .leading, spacing: 6) {
-                                
-                                Text("Welcome Back")
-                                    .font(.title.bold())
-                                
-                                Text("Sign in to continue")
-                                    .foregroundStyle(.secondary)
-                            }
-                            
-                            // MARK: Email
-                            
-                            HStack {
-                                Image(systemName: "envelope")
-                                
-                                TextField("Email Address", text: $email)
-                                    .textInputAutocapitalization(.never)
-                            }
-                            .padding()
-                            .background(.white.opacity(0.7))
-                            .clipShape(RoundedRectangle(cornerRadius: 13))
-                            
-                            // MARK: Password
-                            
-                            HStack {
-                                Image(systemName: "lock")
-                                
-                                SecureField("Password", text: $password)
-                                
-                                Image(systemName: "eye.slash")
-                            }
-                            .padding()
-                            .background(.white.opacity(0.7))
-                            .clipShape(RoundedRectangle(cornerRadius: 13))
-                            
-                            HStack {
-                                Spacer()
-                                
-                                Button("Forgot Password?") {
-                                    message = "Password reset requires an authentication provider, which is not configured yet."
-                                    showMessage = true
-                                }
-                                .font(.footnote)
-                            }
-                            
-                            // MARK: Login Button
-                            
-                            Button {
-                                if !email.contains("@") || password.isEmpty {
-                                    message = "Enter a valid email address and password."
-                                    showMessage = true
-                                } else {
-                                    UserDefaults.standard.set(email, forKey: "autopilot.profile.email")
-                                    navigateToHome = true
-                                }
-                            } label: {
-                                Text("Enter Garage")
-                                    .fontWeight(.semibold)
-                                    .frame(maxWidth: .infinity)
-                                    .padding()
-                            }
-                            .foregroundStyle(.white)
-                            .background(
-                                LinearGradient(
-                                    colors: [.blue, .blue.opacity(0.8)],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: 13))
-                        }
-                        .padding(24)
-                        .background(.ultraThinMaterial)
-                        .clipShape(RoundedRectangle(cornerRadius: 15))
-                        
-                        // MARK: Social Login
-                        
-                        HStack(spacing: 16) {
-                            socialButton(icon: "apple.logo", title: "Apple")
-                            socialButton(icon: "g.circle.fill", title: "Google")
-                        }
-                        
-                        // MARK: Sign Up Navigation
-                        
-                        HStack(spacing: 4) {
-                            Text("Don't have an account?")
-                            
-                            NavigationLink{
-                                SignupView()
-                            } label: {
-                                Text("Sign Up")
-                            }
-                        }
-                        .font(.footnote)
-                        
-                        Spacer(minLength: 30)
-                    }
-                    .padding()
+        ZStack {
+            Color(hex:"#939A82")
+                .ignoresSafeArea()
+            
+            //Welcome back
+            VStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Welcome Back!")
+                    
+                        .font(.system(size: 42, weight: .bold))
+                    Text("Login to continue!")
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 30)
+                
+                Spacer()
+                    .frame(height: 20)
+                
+                // Google Button
+                Button {
+                } label: {
+                    HStack(spacing: 10) {
+                        Image("google")
+                            .resizable()
+                            .frame(width: 28, height: 28)
+                        
+                        
+                        Text("Continue with google")
+                            .font(.title3)
+                            .fontWeight(.medium)
+                            .foregroundColor(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 75)
+                }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 25)
+                        .stroke(.black, lineWidth: 2)
+                )
+                .padding(.horizontal, 30)
+                
+                Spacer().frame(height:10)
+                
+                // OR Divider
+                HStack {
+                    Rectangle()
+                        .frame(height: 2)
+                    
+                    Text("OR")
+                        .font(.title3)
+                    
+                    Rectangle()
+                        .frame(height: 2)
+                }
+                .foregroundColor(.black)
+                .padding(.horizontal, 45)
+                
+                Spacer().frame(height:10)
+                
+                // Mobile Number
+                HStack {
+                    TextField("Mobile Number", text: $mobileNumber)
+                    
+                    Image(systemName: "phone.fill")
+                        .font(.title2)
+                }
+                .padding()
+                .frame(height: 70)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(.black, lineWidth: 1.5)
+                )
+                .padding(.horizontal, 30)
+                
+                Spacer().frame(height:10)
+                
+                // Password
+                HStack {
+                    SecureField("Password", text: $password)
+                    
+                    Image(systemName: "lock.fill")
+                        .font(.title2)
+                }
+                .padding()
+                .frame(height: 70)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(.black, lineWidth: 1.5)
+                )
+                .padding(.horizontal, 30)
+                
+                // Forgot Password
+                HStack {
+                    Spacer()
+                    
+                    Button("Forgot Password?") {
+                        
+                    }
+                    .foregroundColor(.black)
+                    .font(.headline)
+                }
+                .padding(.horizontal, 35)
+                
+                Spacer()
+                    .frame(height: 10)
+                
+                // Login Button
+                Button {
+                    
+                } label: {
+                    Text("Log In")
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundColor(.black)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 70)
+                        .background(
+                            Color(hex:"#5A6E50")
+                        )
+                        .cornerRadius(22)
+                }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
+                        .stroke(.black, lineWidth: 2)
+                )
+                .padding(.horizontal, 35)
+                
+                Spacer().frame(height:10)
+                
+                // Sign Up
+                HStack(spacing: 5) {
+                    Text("Don't have an account?")
+                        .foregroundColor(.black)
+                    Button("Sign up") {
+                        
+                    }
+                    .fontWeight(.bold)
+                    .foregroundColor(.black)
+                    .underline()
+                }
+                
+                Spacer()
             }
-            .navigationBarBackButtonHidden(true)
-            .navigationDestination(isPresented: $showSignup) {
-                SignupView()
-            }
-            .navigationDestination(isPresented: $navigateToHome) { HomeView() }
-            .alert("AutoPilot", isPresented: $showMessage) { Button("OK", role: .cancel) {} } message: { Text(message) }
         }
     }
-
-    func socialButton(icon: String, title: String) -> some View {
-        Button {
-            message = "\(title) sign-in is not configured in this demo build."
-            showMessage = true
-        } label: {
-            HStack { Image(systemName: icon); Text(title) }
-                .frame(maxWidth: .infinity).padding().background(.ultraThinMaterial).clipShape(RoundedRectangle(cornerRadius: 18))
-        }.buttonStyle(.plain)
-    }
 }
-
-
 
 #Preview {
-    
-        LoginView()
-     
+    LoginView()
 }
-
