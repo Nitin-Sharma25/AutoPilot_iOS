@@ -4,55 +4,123 @@
 //
 //  Created by Nitin on 15/07/26.
 //
-
 import SwiftUI
 
 // MARK: - GARAGE VIEW
 
 struct GarageView: View {
+
     @EnvironmentObject private var store: VehicleStore
+    @State private var showAddVehicle = false
 
     var body: some View {
         NavigationStack {
             ZStack {
                 backgroundGradient
+
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 20) {
-                        GarageHeader(vehicleCount: store.vehicles.count)
+
+                        GarageHeader(
+                            vehicleCount: store.vehicles.count
+                        )
+
                         if let featured = store.selectedVehicle {
                             FeaturedVehicleCard(vehicle: featured)
                         } else {
                             VStack(spacing: 12) {
-                                Image(systemName: "car.2.fill").font(.system(size: 42)).foregroundStyle(.blue)
-                                Text("Your garage is waiting").font(.title3.bold())
-                                Text("Add your first vehicle to start tracking maintenance and expenses.").multilineTextAlignment(.center).foregroundStyle(.secondary)
-                                NavigationLink { AddVehicle1() } label: {
-                                    Label("Add Vehicle", systemImage: "plus").fontWeight(.semibold).foregroundStyle(.white).padding().frame(maxWidth: .infinity).background(Color.blue).clipShape(RoundedRectangle(cornerRadius: 18))
+
+                                Image(systemName: "car.2.fill")
+                                    .font(.system(size: 42))
+                                    .foregroundStyle(.blue)
+
+                                Text("Your garage is waiting")
+                                    .font(.title3.bold())
+
+                                Text("Add your first vehicle to start tracking maintenance and expenses.")
+                                    .multilineTextAlignment(.center)
+                                    .foregroundStyle(.secondary)
+
+                                Button {
+                                    showAddVehicle = true
+                                } label: {
+                                    Label("Add Vehicle", systemImage: "plus")
+                                        .fontWeight(.semibold)
+                                        .foregroundStyle(.white)
+                                        .padding()
+                                        .frame(maxWidth: .infinity)
+                                        .background(Color.blue)
+                                        .clipShape(
+                                            RoundedRectangle(cornerRadius: 18)
+                                        )
                                 }
-                            }.padding(24).frame(maxWidth: .infinity).garageGlassCard()
+                            }
+                            .padding(24)
+                            .frame(maxWidth: .infinity)
+                            .garageGlassCard()
                         }
+
                         VStack(alignment: .leading, spacing: 16) {
-                            Text("All Vehicles").font(.headline)
+
+                            Text("All Vehicles")
+                                .font(.headline)
+
                             if store.vehicles.isEmpty {
-                                Text("Vehicles you add will appear here.").font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 8)
+                                Text("Vehicles you add will appear here.")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.vertical, 8)
                             } else {
                                 ForEach(store.vehicles) { vehicle in
                                     NavigationLink {
                                         VehicleDetailsView(vehicle: vehicle)
-                                            .onAppear { store.select(vehicle) }
+                                            .onAppear {
+                                                store.select(vehicle)
+                                            }
                                     } label: {
                                         GarageVehicleCard(vehicle: vehicle)
-                                    }.buttonStyle(.plain)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
                             }
                         }
+
                         Spacer(minLength: 120)
-                    }.padding()
+                    }
+                    .padding()
                 }
-                VStack { Spacer(); HStack { Spacer(); NavigationLink { AddVehicle1() } label: {
-                    Image(systemName: "plus").font(.title2.bold()).foregroundStyle(.blue).frame(width: 64, height: 64).background(.ultraThinMaterial).clipShape(Circle()).shadow(radius: 10)
-                } }.padding(.horizontal); Spacer().frame(height: 90) }
+
+                // Floating Add Vehicle Button
+
+                VStack {
+                    Spacer()
+
+                    HStack {
+                        Spacer()
+
+                        Button {
+                            showAddVehicle = true
+                        } label: {
+                            Image(systemName: "plus")
+                                .font(.title2.bold())
+                                .foregroundStyle(.blue)
+                                .frame(width: 64, height: 64)
+                                .background(.ultraThinMaterial)
+                                .clipShape(Circle())
+                                .shadow(radius: 10)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal)
+
+                    Spacer()
+                        .frame(height: 90)
+                }
             }
+        }
+        .fullScreenCover(isPresented: $showAddVehicle) {
+            AddVehicle1()
+                .environmentObject(store)
         }
     }
 }
@@ -60,9 +128,10 @@ struct GarageView: View {
 // MARK: - HEADER
 
 struct GarageHeader: View {
-    let vehicleCount: Int
-    var body: some View {
 
+    let vehicleCount: Int
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 8) {
 
             Text("My Garage")
@@ -82,11 +151,9 @@ struct FeaturedVehicleCard: View {
     let vehicle: Vehicle
 
     var body: some View {
-
         VStack(spacing: 20) {
 
             HStack {
-
                 VStack(alignment: .leading, spacing: 8) {
 
                     Text("Featured Vehicle")
@@ -109,7 +176,9 @@ struct FeaturedVehicleCard: View {
 
                 Spacer()
 
-                HealthRing(progress: Double(vehicle.healthScore) / 100)
+                HealthRing(
+                    progress: Double(vehicle.healthScore) / 100
+                )
             }
 
             Image(systemName: vehicle.type.iconName)
@@ -129,13 +198,12 @@ struct GarageVehicleCard: View {
     let vehicle: Vehicle
 
     var body: some View {
-
         HStack(spacing: 16) {
+
             RoundedRectangle(cornerRadius: 18)
                 .fill(.ultraThinMaterial)
                 .frame(width: 70, height: 70)
                 .overlay {
-
                     Image(systemName: vehicle.type.iconName)
                         .font(.title2)
                 }
@@ -147,6 +215,7 @@ struct GarageVehicleCard: View {
 
                 Text(vehicle.model)
                     .foregroundStyle(.secondary)
+
                 Text(vehicle.registration)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -155,7 +224,6 @@ struct GarageVehicleCard: View {
             Spacer()
 
             VStack {
-
                 Text("\(vehicle.healthScore)%")
                     .font(.headline.bold())
 
@@ -179,7 +247,6 @@ struct HealthRing: View {
     let progress: Double
 
     var body: some View {
-
         ZStack {
 
             Circle()
@@ -203,7 +270,6 @@ struct HealthRing: View {
                 .rotationEffect(.degrees(-90))
 
             VStack {
-
                 Text("\(Int(progress * 100))%")
                     .font(.headline.bold())
 
@@ -221,7 +287,6 @@ struct HealthRing: View {
 struct GarageGlassCardModifier: ViewModifier {
 
     func body(content: Content) -> some View {
-
         content
             .padding()
             .background(.ultraThinMaterial)
@@ -232,7 +297,6 @@ struct GarageGlassCardModifier: ViewModifier {
                 )
             )
             .overlay {
-
                 RoundedRectangle(cornerRadius: 28)
                     .stroke(
                         Color.white.opacity(0.25),
@@ -254,7 +318,6 @@ extension View {
 extension GarageView {
 
     var backgroundGradient: some View {
-
         LinearGradient(
             colors: [
                 Color.blue.opacity(0.18),
@@ -275,7 +338,6 @@ struct VehicleDetailsPlaceholderView: View {
     let vehicle: Vehicle
 
     var body: some View {
-
         Text(vehicle.name)
             .navigationTitle("Vehicle Details")
     }
@@ -284,9 +346,7 @@ struct VehicleDetailsPlaceholderView: View {
 struct AddVehiclePlaceholderView: View {
 
     var body: some View {
-
         NavigationStack {
-
             Text("Add Vehicle")
                 .navigationTitle("Add Vehicle")
         }
@@ -296,6 +356,6 @@ struct AddVehiclePlaceholderView: View {
 // MARK: - PREVIEW
 
 #Preview {
-        GarageView().environmentObject(VehicleStore())
-    }
-
+    GarageView()
+        .environmentObject(VehicleStore())
+}
