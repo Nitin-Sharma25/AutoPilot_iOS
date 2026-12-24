@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import PhotosUI
 
-// MARK: - VEHICLE ONBOARDING STEP 2
+// MARK: - Vehicle Onboarding Step 2
 
 struct VehicleDetails: View {
 
@@ -11,9 +11,12 @@ struct VehicleDetails: View {
     var onComplete: (() -> Void)? = nil
 
     @EnvironmentObject private var store: VehicleStore
+
     @Environment(\.dismiss) private var dismiss
 
     @FocusState private var isInputFocused: Bool
+
+    // MARK: - States
 
     @State private var brand = ""
     @State private var model = ""
@@ -29,7 +32,6 @@ struct VehicleDetails: View {
 
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var photoData: Data?
-
     @State private var savedVehicle: Vehicle?
 
     @State private var showValidation = false
@@ -38,6 +40,8 @@ struct VehicleDetails: View {
     @State private var showSuccess = false
     @State private var isSaving = false
     @State private var isLoadingPhoto = false
+
+    // MARK: - Options
 
     private let years = Array(
         1980...(Calendar.current.component(.year, from: Date()) + 1)
@@ -51,7 +55,7 @@ struct VehicleDetails: View {
         "CNG"
     ]
 
-    // MARK: - BODY
+    // MARK: - Body
 
     var body: some View {
 
@@ -70,12 +74,16 @@ struct VehicleDetails: View {
 
                     vehicleTypeSection
 
+                    // MARK: Brand
+
                     inputField(
                         "Brand",
                         placeholder: "e.g. Royal Enfield, Honda, BMW",
                         text: $brand,
                         capitalization: .words
                     )
+
+                    // MARK: Model
 
                     inputField(
                         "Model",
@@ -84,7 +92,11 @@ struct VehicleDetails: View {
                         capitalization: .words
                     )
 
+                    // MARK: Year
+
                     yearSection
+
+                    // MARK: Registration Number
 
                     inputField(
                         "Registration Number",
@@ -92,6 +104,8 @@ struct VehicleDetails: View {
                         text: $registrationNumber,
                         capitalization: .characters
                     )
+
+                    // MARK: Odometer
 
                     inputField(
                         "Current Odometer (km)",
@@ -101,15 +115,23 @@ struct VehicleDetails: View {
                         keyboard: .numberPad
                     )
 
+                    // MARK: Fuel Type
+
                     fuelTypeSection
 
+                    // MARK: Vehicle Photo
+
                     photoSection
+
+                    // MARK: Validation Message
 
                     if showValidation {
 
                         HStack(alignment: .top, spacing: 8) {
 
-                            Image(systemName: "exclamationmark.circle.fill")
+                            Image(
+                                systemName: "exclamationmark.circle.fill"
+                            )
 
                             Text(validationMessage)
                         }
@@ -131,7 +153,7 @@ struct VehicleDetails: View {
             .scrollDismissesKeyboard(.interactively)
         }
 
-        // MARK: - FIXED BOTTOM BUTTON
+        // MARK: - Fixed Bottom Button
 
         .safeAreaInset(edge: .bottom, spacing: 0) {
 
@@ -144,7 +166,7 @@ struct VehicleDetails: View {
             }
         }
 
-        // MARK: - NAVIGATION
+        // MARK: - Navigation
 
         .toolbar(.visible, for: .navigationBar)
         .navigationBarBackButtonHidden(false)
@@ -157,13 +179,14 @@ struct VehicleDetails: View {
                 Spacer()
 
                 Button("Done") {
+
                     isInputFocused = false
                 }
                 .fontWeight(.semibold)
             }
         }
 
-        // MARK: - SUCCESS CONFIRMATION
+        // MARK: - Success Confirmation
 
         .alert(
             "Vehicle Added",
@@ -173,8 +196,11 @@ struct VehicleDetails: View {
             Button("Go to Garage") {
 
                 if let onComplete {
+
                     onComplete()
+
                 } else {
+
                     dismiss()
                 }
             }
@@ -187,7 +213,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - HEADER SECTION
+    // MARK: - Header Section
 
     private var headerSection: some View {
 
@@ -212,7 +238,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - TITLE SECTION
+    // MARK: - Title Section
 
     private var titleSection: some View {
 
@@ -230,7 +256,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - VEHICLE TYPE SECTION
+    // MARK: - Vehicle Type Section
 
     private var vehicleTypeSection: some View {
 
@@ -260,7 +286,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - YEAR SECTION
+    // MARK: - Year Section
 
     private var yearSection: some View {
 
@@ -269,7 +295,10 @@ struct VehicleDetails: View {
             Text("Year")
                 .font(.headline)
 
-            Picker("Year", selection: $year) {
+            Picker(
+                "Year",
+                selection: $year
+            ) {
 
                 ForEach(years, id: \.self) { year in
 
@@ -290,7 +319,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - FUEL TYPE SECTION
+    // MARK: - Fuel Type Section
 
     private var fuelTypeSection: some View {
 
@@ -299,7 +328,10 @@ struct VehicleDetails: View {
             Text("Fuel Type")
                 .font(.headline)
 
-            Picker("Fuel Type", selection: $fuelType) {
+            Picker(
+                "Fuel Type",
+                selection: $fuelType
+            ) {
 
                 ForEach(fuelTypes, id: \.self) { fuel in
 
@@ -320,7 +352,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - PHOTO SECTION
+    // MARK: - Photo Section
 
     private var photoSection: some View {
 
@@ -336,6 +368,8 @@ struct VehicleDetails: View {
 
                 HStack(spacing: 12) {
 
+                    // Loading Indicator
+
                     if isLoadingPhoto {
 
                         ProgressView()
@@ -343,6 +377,8 @@ struct VehicleDetails: View {
 
                     } else if let photoData,
                               let uiImage = UIImage(data: photoData) {
+
+                        // Selected Image
 
                         Image(uiImage: uiImage)
                             .resizable()
@@ -353,6 +389,8 @@ struct VehicleDetails: View {
                             )
 
                     } else {
+
+                        // Default Image
 
                         Image(systemName: "camera.fill")
                             .font(.title2)
@@ -368,10 +406,10 @@ struct VehicleDetails: View {
 
                         Text(
                             isLoadingPhoto
-                                ? "Loading photo..."
-                                : photoData == nil
-                                    ? "Choose a vehicle photo"
-                                    : "Photo selected"
+                            ? "Loading photo..."
+                            : photoData == nil
+                            ? "Choose a vehicle photo"
+                            : "Photo selected"
                         )
                         .font(.subheadline.weight(.semibold))
 
@@ -393,9 +431,13 @@ struct VehicleDetails: View {
             }
             .disabled(isLoadingPhoto || isSaving)
 
+            // MARK: Load Selected Photo
+
             .onChange(of: selectedPhoto) { _, item in
 
-                guard let item else { return }
+                guard let item else {
+                    return
+                }
 
                 isLoadingPhoto = true
 
@@ -410,11 +452,14 @@ struct VehicleDetails: View {
                         guard let data = try await item.loadTransferable(
                             type: Data.self
                         ),
-                        let image = UIImage(data: data),
-                        let compressedData = compressImage(image)
+                              let image = UIImage(data: data),
+                              let compressedData = compressImage(image)
                         else {
 
-                            showError("Unable to load this photo. Please choose another image.")
+                            showError(
+                                "Unable to load this photo. Please choose another image."
+                            )
+
                             return
                         }
 
@@ -424,10 +469,14 @@ struct VehicleDetails: View {
 
                     } catch {
 
-                        showError("Unable to load the selected photo.")
+                        showError(
+                            "Unable to load the selected photo."
+                        )
                     }
                 }
             }
+
+            // MARK: Remove Photo
 
             if photoData != nil {
 
@@ -449,7 +498,7 @@ struct VehicleDetails: View {
         }
     }
 
-    // MARK: - SUBMIT BUTTON
+    // MARK: - Submit Button
 
     private var submitButton: some View {
 
@@ -501,7 +550,7 @@ struct VehicleDetails: View {
         .disabled(isSaving || isLoadingPhoto)
     }
 
-    // MARK: - INPUT FIELD
+    // MARK: - Reusable Input Field
 
     private func inputField(
         _ title: String,
@@ -516,23 +565,28 @@ struct VehicleDetails: View {
             Text(title)
                 .font(.headline)
 
-            TextField(placeholder, text: text)
-                .textInputAutocapitalization(capitalization)
-                .keyboardType(keyboard)
-                .focused($isInputFocused)
-                .padding()
-                .background(.ultraThinMaterial)
-                .clipShape(
-                    RoundedRectangle(cornerRadius: 18)
-                )
+            TextField(
+                placeholder,
+                text: text
+            )
+            .textInputAutocapitalization(capitalization)
+            .keyboardType(keyboard)
+            .focused($isInputFocused)
+            .padding()
+            .background(.ultraThinMaterial)
+            .clipShape(
+                RoundedRectangle(cornerRadius: 18)
+            )
         }
     }
 
-    // MARK: - SAVE VEHICLE
+    // MARK: - Save Vehicle
 
     private func saveVehicle() {
 
-        guard !isSaving, !isLoadingPhoto else {
+        guard !isSaving,
+              !isLoadingPhoto
+        else {
             return
         }
 
@@ -548,45 +602,72 @@ struct VehicleDetails: View {
         )
 
         let cleanRegistration = registrationNumber
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .trimmingCharacters(
+                in: .whitespacesAndNewlines
+            )
             .uppercased()
 
         let cleanOdometer = odometer.trimmingCharacters(
             in: .whitespacesAndNewlines
         )
 
-        guard !cleanBrand.isEmpty,
-              !cleanModel.isEmpty else {
+        // MARK: Validate Brand and Model
 
-            showError("Please enter both the brand and model.")
+        guard !cleanBrand.isEmpty,
+              !cleanModel.isEmpty
+        else {
+
+            showError(
+                "Please enter both the brand and model."
+            )
+
             return
         }
+
+        // MARK: Validate Odometer
 
         if !cleanOdometer.isEmpty {
 
             guard let value = Int(cleanOdometer),
-                  value >= 0 else {
+                  value >= 0
+            else {
 
-                showError("Please enter a valid odometer reading.")
+                showError(
+                    "Please enter a valid odometer reading."
+                )
+
                 return
             }
         }
 
+        // MARK: Validate Authentication
+
         guard store.currentUserID != nil else {
 
-            showError("Please sign in before adding a vehicle.")
+            showError(
+                "Please sign in before adding a vehicle."
+            )
+
             return
         }
 
-        if let photoData, photoData.count > 700_000 {
+        // MARK: Validate Photo Size
 
-            showError("The selected photo is too large. Please choose another photo.")
+        if let photoData,
+           photoData.count > 700_000 {
+
+            showError(
+                "The selected photo is too large. Please choose another photo."
+            )
+
             return
         }
 
         isSaving = true
 
         store.clearSyncError()
+
+        // MARK: Create Vehicle
 
         let vehicle = Vehicle(
             name: cleanBrand,
@@ -603,19 +684,23 @@ struct VehicleDetails: View {
             photoData: photoData
         )
 
+        // MARK: Save to Vehicle Store
+
         store.addVehicle(vehicle)
 
-        // Check whether VehicleStore accepted the vehicle.
+        // Check whether VehicleStore accepted the vehicle
 
         guard store.vehicles.contains(
-            where: { $0.id == vehicle.id }
+            where: {
+                $0.id == vehicle.id
+            }
         ) else {
 
             isSaving = false
 
             showError(
                 store.syncError
-                    ?? "Unable to add the vehicle. Please try again."
+                ?? "Unable to add the vehicle. Please try again."
             )
 
             return
@@ -626,20 +711,23 @@ struct VehicleDetails: View {
         showSuccess = true
     }
 
-    // MARK: - VALIDATION ERROR
+    // MARK: - Validation Error
 
     private func showError(_ message: String) {
 
         validationMessage = message
 
         withAnimation(.easeInOut) {
+
             showValidation = true
         }
     }
 
-    // MARK: - IMAGE COMPRESSION
+    // MARK: - Image Compression
 
-    private func compressImage(_ image: UIImage) -> Data? {
+    private func compressImage(
+        _ image: UIImage
+    ) -> Data? {
 
         let maxDimension: CGFloat = 1200
 
@@ -663,6 +751,7 @@ struct VehicleDetails: View {
         )
 
         let format = UIGraphicsImageRendererFormat()
+
         format.scale = 1
 
         let renderer = UIGraphicsImageRenderer(
@@ -687,7 +776,7 @@ struct VehicleDetails: View {
             if let data = resizedImage.jpegData(
                 compressionQuality: quality
             ),
-            data.count <= 700_000 {
+               data.count <= 700_000 {
 
                 return data
             }
@@ -699,7 +788,7 @@ struct VehicleDetails: View {
     }
 }
 
-// MARK: - PREVIEW
+// MARK: - Preview
 
 #Preview {
 

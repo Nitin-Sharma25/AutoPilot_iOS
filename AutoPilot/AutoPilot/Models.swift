@@ -1,14 +1,9 @@
-
-//
-//  Models.swift
-//  AutoPilot
-//
-
 import Foundation
 import SwiftUI
 import Combine
 import FirebaseAuth
 import FirebaseFirestore
+import UserNotifications
 
 // MARK: - Vehicle Type
 
@@ -33,7 +28,6 @@ enum VehicleType: String, CaseIterable, Codable, Identifiable {
 
     var suggestedBrands: [String] {
         switch self {
-
         case .motorcycle:
             return [
                 "Royal Enfield", "Honda", "Yamaha",
@@ -44,43 +38,37 @@ enum VehicleType: String, CaseIterable, Codable, Identifiable {
         case .car:
             return [
                 "Maruti Suzuki", "Hyundai", "Tata",
-                "Honda", "Toyota", "BMW",
-                "Mercedes-Benz", "Kia",
-                "Mahindra", "Other"
+                "Honda", "Toyota", "BMW", "Mercedes-Benz",
+                "Kia", "Mahindra", "Other"
             ]
 
         case .scooter:
             return [
-                "Honda", "TVS", "Suzuki",
-                "Yamaha", "Ather", "Ola Electric",
-                "Bajaj", "Other"
+                "Honda", "TVS", "Suzuki", "Yamaha",
+                "Ather", "Ola Electric", "Bajaj", "Other"
             ]
         }
     }
 
     var suggestedModels: [String] {
         switch self {
-
         case .motorcycle:
             return [
                 "Classic 350", "Hunter 350",
                 "Meteor 350", "Himalayan",
-                "Activa not applicable",
                 "R15", "Duke 390", "Other"
             ]
 
         case .car:
             return [
-                "Swift", "Baleno", "Creta",
-                "Nexon", "City", "M3",
-                "Fortuner", "Thar", "Other"
+                "Swift", "Baleno", "Creta", "Nexon",
+                "City", "M3", "Fortuner", "Thar", "Other"
             ]
 
         case .scooter:
             return [
                 "Activa", "Jupiter", "Access 125",
-                "Fascino", "iQube", "Chetak",
-                "Other"
+                "Fascino", "iQube", "Chetak", "Other"
             ]
         }
     }
@@ -120,7 +108,6 @@ struct Vehicle: Identifiable, Codable, Equatable {
         purchaseDate: Date = Date(),
         photoData: Data? = nil
     ) {
-
         self.id = id
         self.name = name
         self.model = model
@@ -189,6 +176,29 @@ struct VehicleDocument: Identifiable, Codable {
     var fileName: String
     var addedDate: Date
     var filePath: String
+}
+
+// MARK: - Vehicle Operation Errors
+
+enum VehicleOperationError: LocalizedError {
+
+    case unavailable
+    case photoTooLarge
+    case tooManyRecords
+
+    var errorDescription: String? {
+        switch self {
+
+        case .unavailable:
+            return "Vehicle is unavailable. Please sign in and try again."
+
+        case .photoTooLarge:
+            return "The vehicle photo is too large."
+
+        case .tooManyRecords:
+            return "This vehicle has too many associated records to delete in one operation."
+        }
+    }
 }
 
 // MARK: - Vehicle Store
@@ -270,9 +280,7 @@ final class VehicleStore: ObservableObject {
     // MARK: Authentication and Loading States
 
     @Published private(set) var currentUserID: String?
-
     @Published private(set) var isLoading = false
-
     @Published private(set) var syncError: String?
 
     // MARK: Firebase Properties
@@ -287,7 +295,6 @@ final class VehicleStore: ObservableObject {
     private var listeners: [ListenerRegistration] = []
 
     private var isApplyingSnapshot = false
-
     private var sessionID = UUID()
 
     private var loadedCollections: Set<String> = []
@@ -321,7 +328,6 @@ final class VehicleStore: ObservableObject {
                 [weak self] _, _ in
 
                 DispatchQueue.main.async {
-
                     self?.switchUser(
                         to: Auth.auth().currentUser?.uid
                     )
@@ -337,14 +343,9 @@ final class VehicleStore: ObservableObject {
             return
         }
 
-        // Invalidate callbacks from previous sessions
-
         sessionID = UUID()
 
         removeListeners()
-
-        // Prevent clearing data from triggering
-        // Firestore deletion operations.
 
         isApplyingSnapshot = true
 
@@ -369,12 +370,10 @@ final class VehicleStore: ObservableObject {
 
         if let uid,
            let raw = UserDefaults.standard.string(
-                forKey: "autopilot.\(uid).selectedVehicleID"
+            forKey: "autopilot.\(uid).selectedVehicleID"
            ) {
 
-            selectedVehicleID = UUID(
-                uuidString: raw
-            )
+            selectedVehicleID = UUID(uuidString: raw)
         }
 
         isApplyingSnapshot = false
@@ -384,8 +383,6 @@ final class VehicleStore: ObservableObject {
         }
 
         isLoading = true
-
-        print("AutoPilot: Authenticated user \(uid)")
 
         startListeners(uid: uid)
     }
@@ -402,7 +399,7 @@ final class VehicleStore: ObservableObject {
             .collection(name)
     }
 
-    // MARK: Start Firestore Listeners
+    // MARK: Firestore Listeners
 
     private func startListeners(uid: String) {
 
@@ -414,9 +411,7 @@ final class VehicleStore: ObservableObject {
             uid: uid
         ) { [weak self] records in
 
-            guard let self else {
-                return
-            }
+            guard let self else { return }
 
             self.vehicles = records.sorted {
                 $0.displayName < $1.displayName
@@ -426,7 +421,6 @@ final class VehicleStore: ObservableObject {
                self.vehicles.contains(where: {
                    $0.id == selected
                }) {
-
                 return
             }
 
@@ -447,7 +441,7 @@ final class VehicleStore: ObservableObject {
             }
         }
 
-        // Service History
+        // Services
 
         listen(
             ServiceRecord.self,
@@ -521,13 +515,10 @@ final class VehicleStore: ObservableObject {
                     )
 
                     self.isLoading = false
-
                     return
                 }
 
-                guard let snapshot else {
-                    return
-                }
+                guard let snapshot else { return }
 
                 do {
 
@@ -580,10 +571,7 @@ final class VehicleStore: ObservableObject {
               Auth.auth().currentUser?.uid == uid
         else {
 
-            reportError(
-                "No authenticated user."
-            )
-
+            reportError("No authenticated user.")
             return
         }
 
@@ -595,14 +583,13 @@ final class VehicleStore: ObservableObject {
         )
 
         let encoder = JSONEncoder()
-
         encoder.outputFormatting = [.sortedKeys]
 
         let newIDs = Set(
             newRecords.map { $0.id }
         )
 
-        // MARK: Delete Removed Records
+        // Delete Removed Records
 
         for record in oldRecords
         where !newIDs.contains(record.id) {
@@ -621,7 +608,6 @@ final class VehicleStore: ObservableObject {
                         }
 
                         if let error {
-
                             self.reportError(
                                 error.localizedDescription
                             )
@@ -630,22 +616,15 @@ final class VehicleStore: ObservableObject {
                 }
         }
 
-        // MARK: Save New or Updated Records
+        // Save New or Updated Records
 
         for record in newRecords {
 
-            // Skip unchanged records
-
             if let previous = oldRecords.first(
-                where: {
-                    $0.id == record.id
-                }
+                where: { $0.id == record.id }
             ),
-
                let oldData = try? encoder.encode(previous),
-
                let newData = try? encoder.encode(record),
-
                oldData == newData {
 
                 continue
@@ -676,7 +655,7 @@ final class VehicleStore: ObservableObject {
                             } else {
 
                                 print(
-                                    "Firestore saved: \(collectionName)/\(record.id.uuidString)"
+                                    "Firestore saved: \(collectionName)"
                                 )
                             }
                         }
@@ -711,7 +690,7 @@ final class VehicleStore: ObservableObject {
         return Auth.auth().currentUser?.uid == uid
     }
 
-    // MARK: Vehicle Operations
+    // MARK: Add Vehicle
 
     func addVehicle(_ vehicle: Vehicle) {
 
@@ -721,37 +700,6 @@ final class VehicleStore: ObservableObject {
                 "Please sign in before adding a vehicle."
             )
 
-            return
-        }
-
-        // Leave room for Firestore document metadata.
-
-        if let photoData = vehicle.photoData,
-           photoData.count > 700_000 {
-
-            reportError(
-                "Vehicle photo is too large. Please select a smaller image."
-            )
-
-            return
-        }
-
-        vehicles.append(vehicle)
-
-        selectedVehicleID = vehicle.id
-    }
-
-    func updateVehicle(_ vehicle: Vehicle) {
-
-        guard canModifyData else {
-            return
-        }
-
-        guard let index = vehicles.firstIndex(
-            where: {
-                $0.id == vehicle.id
-            }
-        ) else {
             return
         }
 
@@ -765,8 +713,249 @@ final class VehicleStore: ObservableObject {
             return
         }
 
+        vehicles.append(vehicle)
+
+        selectedVehicleID = vehicle.id
+    }
+
+    // MARK: Update Vehicle
+
+    func updateVehicle(_ vehicle: Vehicle) {
+
+        guard canModifyData else {
+            return
+        }
+
+        guard let index = vehicles.firstIndex(
+            where: { $0.id == vehicle.id }
+        ) else {
+            return
+        }
+
+        if let photoData = vehicle.photoData,
+           photoData.count > 700_000 {
+
+            reportError("Vehicle photo is too large.")
+            return
+        }
+
         vehicles[index] = vehicle
     }
+
+    // MARK: Save Vehicle Edits to Firebase
+
+    func saveVehicleEdits(_ vehicle: Vehicle) async throws {
+
+        guard canModifyData,
+              let uid = currentUserID,
+              vehicles.contains(where: {
+                  $0.id == vehicle.id
+              })
+        else {
+            throw VehicleOperationError.unavailable
+        }
+
+        if let photo = vehicle.photoData,
+           photo.count > 700_000 {
+
+            throw VehicleOperationError.photoTooLarge
+        }
+
+        let activeSession = sessionID
+
+        let reference = collection(
+            "vehicles",
+            uid: uid
+        )
+        .document(vehicle.id.uuidString)
+
+        try await withCheckedThrowingContinuation {
+            (continuation: CheckedContinuation<Void, Error>) in
+
+            do {
+
+                try reference.setData(from: vehicle) { error in
+
+                    if let error {
+
+                        continuation.resume(throwing: error)
+
+                    } else {
+
+                        continuation.resume()
+                    }
+                }
+
+            } catch {
+
+                continuation.resume(throwing: error)
+            }
+        }
+
+        guard sessionID == activeSession,
+              canModifyData
+        else {
+            throw VehicleOperationError.unavailable
+        }
+
+        if let index = vehicles.firstIndex(
+            where: { $0.id == vehicle.id }
+        ) {
+
+            isApplyingSnapshot = true
+
+            vehicles[index] = vehicle
+
+            isApplyingSnapshot = false
+        }
+    }
+
+    // MARK: Delete Vehicle
+
+    func deleteVehicle(_ vehicle: Vehicle) async throws {
+
+        guard canModifyData,
+              let uid = currentUserID,
+              vehicles.contains(where: {
+                  $0.id == vehicle.id
+              })
+        else {
+            throw VehicleOperationError.unavailable
+        }
+
+        let activeSession = sessionID
+
+        let batch = db.batch()
+
+        var operationCount = 1
+        var reminderIDs: [String] = []
+
+        struct LinkedRecord: Decodable {
+            let vehicleID: UUID
+        }
+
+        // Fetch associated records from Firestore
+
+        let collectionNames = [
+            "expenses",
+            "services",
+            "documents",
+            "reminders"
+        ]
+
+        for name in collectionNames {
+
+            let snapshot = try await collection(
+                name,
+                uid: uid
+            )
+            .getDocuments(source: .server)
+
+            guard sessionID == activeSession,
+                  canModifyData
+            else {
+                throw VehicleOperationError.unavailable
+            }
+
+            for document in snapshot.documents {
+
+                let record = try document.data(
+                    as: LinkedRecord.self
+                )
+
+                guard record.vehicleID == vehicle.id else {
+                    continue
+                }
+
+                batch.deleteDocument(document.reference)
+
+                operationCount += 1
+
+                if name == "reminders" {
+                    reminderIDs.append(
+                        document.documentID
+                    )
+                }
+            }
+        }
+
+        guard operationCount <= 500 else {
+            throw VehicleOperationError.tooManyRecords
+        }
+
+        guard sessionID == activeSession,
+              canModifyData
+        else {
+            throw VehicleOperationError.unavailable
+        }
+
+        // Delete vehicle
+
+        batch.deleteDocument(
+            collection("vehicles", uid: uid)
+                .document(vehicle.id.uuidString)
+        )
+
+        // Commit changes to Firebase
+
+        try await batch.commit()
+
+        // Cancel scheduled notifications
+
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(
+                withIdentifiers: reminderIDs
+            )
+
+        UNUserNotificationCenter.current()
+            .removeDeliveredNotifications(
+                withIdentifiers: reminderIDs
+            )
+
+        guard sessionID == activeSession,
+              canModifyData
+        else {
+            return
+        }
+
+        // Update Local UI
+
+        isApplyingSnapshot = true
+
+        vehicles.removeAll {
+            $0.id == vehicle.id
+        }
+
+        expenses.removeAll {
+            $0.vehicleID == vehicle.id
+        }
+
+        services.removeAll {
+            $0.vehicleID == vehicle.id
+        }
+
+        documents.removeAll {
+            $0.vehicleID == vehicle.id
+        }
+
+        reminders.removeAll {
+            $0.vehicleID == vehicle.id
+        }
+
+        isApplyingSnapshot = false
+
+        // Select Another Vehicle
+
+        if selectedVehicleID == vehicle.id ||
+            !vehicles.contains(where: {
+                $0.id == selectedVehicleID
+            }) {
+
+            selectedVehicleID = vehicles.first?.id
+        }
+    }
+
+    // MARK: Select Vehicle
 
     func select(_ vehicle: Vehicle) {
 
@@ -781,9 +970,7 @@ final class VehicleStore: ObservableObject {
 
     func addExpense(_ expense: ExpenseRecord) {
 
-        guard canModifyData else {
-            return
-        }
+        guard canModifyData else { return }
 
         expenses.insert(expense, at: 0)
     }
@@ -792,9 +979,7 @@ final class VehicleStore: ObservableObject {
 
     func addService(_ service: ServiceRecord) {
 
-        guard canModifyData else {
-            return
-        }
+        guard canModifyData else { return }
 
         services.insert(service, at: 0)
     }
@@ -803,9 +988,7 @@ final class VehicleStore: ObservableObject {
 
     func addDocument(_ document: VehicleDocument) {
 
-        guard canModifyData else {
-            return
-        }
+        guard canModifyData else { return }
 
         documents.insert(document, at: 0)
     }
@@ -814,9 +997,7 @@ final class VehicleStore: ObservableObject {
 
     func addReminder(_ reminder: VehicleReminder) {
 
-        guard canModifyData else {
-            return
-        }
+        guard canModifyData else { return }
 
         reminders.append(reminder)
 
@@ -827,9 +1008,7 @@ final class VehicleStore: ObservableObject {
 
     func deleteReminder(_ reminder: VehicleReminder) {
 
-        guard canModifyData else {
-            return
-        }
+        guard canModifyData else { return }
 
         reminders.removeAll {
             $0.id == reminder.id
@@ -896,7 +1075,7 @@ final class VehicleStore: ObservableObject {
             }
     }
 
-    // MARK: Remove Firestore Listeners
+    // MARK: Remove Firebase Listeners
 
     private func removeListeners() {
 
